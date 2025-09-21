@@ -1,103 +1,144 @@
-import Image from "next/image";
+// app/page.js
+"use client";
+import { useEffect, useMemo, useState } from "react";
+
+async function j(url, opts = {}) {
+  const isPost = (opts.method || "").toUpperCase() === "POST";
+  const r = await fetch(url, {
+    cache: "no-store",
+    headers: isPost
+      ? { "content-type": "application/json", ...(opts.headers || {}) }
+      : (opts.headers || {}),
+    ...opts,
+  });
+  return r.json();
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [stus, setStus] = useState([]);
+  const [terms, setTerms] = useState([]);
+  const [stu, setStu] = useState("");
+  const [term, setTerm] = useState("");
+  const [secs, setSecs] = useState([]);
+  const [msg, setMsg] = useState("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+  useEffect(() => {
+    j("/api/students").then(setStus);
+    j("/api/terms").then(setTerms);
+  }, []);
+
+  useEffect(() => {
+    if (!term) return setSecs([]);
+    j(`/api/sections?term=${encodeURIComponent(term)}`).then(setSecs);
+  }, [term]);
+
+  const sMap = useMemo(() => {
+    const m = new Map();
+    secs.forEach((s) => m.set(s.section_id, s));
+    return m;
+  }, [secs]);
+
+  async function doEnroll(section_id) {
+    setMsg("…enrolling");
+    const r = await j("/api/enroll", {
+      method: "POST",
+      body: JSON.stringify({ student_id: Number(stu), section_id }),
+    });
+    setMsg(r.ok ? "enrolled" : `failed: ${r.why}`);
+  }
+
+  // placeholder for swap (not hooked to UI yet)
+  async function doSwap(drop_id, add_id) {
+    setMsg("…swapping");
+    const r = await j("/api/swap", {
+      method: "POST",
+      body: JSON.stringify({
+        student_id: Number(stu),
+        drop_section_id: drop_id,
+        add_section_id: add_id,
+      }),
+    });
+    setMsg(r.ok ? "swapped" : `failed: ${r.why}`);
+  }
+
+  return (
+    <main className="p-6 max-w-5xl mx-auto">
+      <h1 className="text-2xl font-semibold mb-4">Course Enroll (demo)</h1>
+
+      <div className="flex gap-4 items-center mb-6">
+        <select
+          className="border px-2 py-1"
+          value={stu}
+          onChange={(e) => setStu(e.target.value)}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <option value="">Select student</option>
+          {stus.map((s) => (
+            <option key={s.student_id} value={s.student_id}>
+              {s.name} (#{s.student_id})
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="border px-2 py-1"
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <option value="">Select term</option>
+          {terms.map((t) => (
+            <option key={t.term_code} value={t.term_code}>
+              {t.term_code}
+            </option>
+          ))}
+        </select>
+
+        <span className="text-sm text-gray-600">{msg}</span>
+      </div>
+
+      {!term ? (
+        <p className="text-sm text-gray-600">Pick a term to see sections.</p>
+      ) : (
+        <table className="w-full text-sm border">
+          <thead>
+            <tr className="bg-gray-50">
+              <th className="p-2 border">Section</th>
+              <th className="p-2 border">Course</th>
+              <th className="p-2 border">Instructor</th>
+              <th className="p-2 border">Cap</th>
+              <th className="p-2 border">Status</th>
+              <th className="p-2 border">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {secs.map((s) => (
+              <tr key={s.section_id}>
+                <td className="p-2 border">{s.section_number}</td>
+                <td className="p-2 border">
+                  {s.title} (#{s.course_id})
+                </td>
+                <td className="p-2 border">{s.instructor || "-"}</td>
+                <td className="p-2 border">{s.capacity}</td>
+                <td className="p-2 border">{s.status}</td>
+                <td className="p-2 border">
+                  <button
+                    className="px-2 py-1 border rounded"
+                    disabled={!stu}
+                    onClick={() => doEnroll(s.section_id)}
+                  >
+                    Enroll
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      <p className="mt-6 text-xs text-gray-500">
+        Swap demo: call <code>/api/swap</code> with{" "}
+        <code>{`{ student_id, drop_section_id, add_section_id }`}</code>. Hook it
+        to UI once you list current enrollments.
+      </p>
+    </main>
   );
 }

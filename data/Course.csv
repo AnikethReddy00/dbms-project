@@ -1,0 +1,81 @@
+course_id,dept_code,code,title,credits
+1000,CSE,CSE360,Machine Learning,3
+1001,CE,CE110,Quantum Physics,4
+1002,MTH,MTH150,Image Processing,3
+1003,CHM,CHM130,Microeconomics,2
+1004,ME,ME340,Econometrics,4
+1005,CE,CE340,Computer Architecture,4
+1006,PHY,PHY210,Organic Chemistry,2
+1007,BIO,BIO250,Computer Networks,2
+1008,ECE,ECE130,Linear Algebra,4
+1009,PHY,PHY300,Operating Systems,3
+1010,PHY,PHY300,Graph Theory,4
+1011,CE,CE270,Intro to Programming,4
+1012,ECE,ECE320,Game Theory,3
+1013,MTH,MTH120,Structural Analysis,3
+1014,EEE,EEE240,Intro to Programming,4
+1015,CE,CE260,Probability & Statistics,4
+1016,ECE,ECE310,Control Systems,4
+1017,BIO,BIO300,Discrete Mathematics,2
+1018,MTH,MTH350,Linear Algebra,4
+1019,BIO,BIO100,Machine Learning,3
+1020,CSE,CSE120,Cloud Computing,3
+1021,ME,ME101,Biochemistry,4
+1022,ECE,ECE110,Image Processing,2
+1023,BIO,BIO350,Thermodynamics,2
+1024,CHM,CHM270,Linear Algebra,3
+1025,BIO,BIO300,Computer Architecture,2
+1026,BIO,BIO350,Discrete Mathematics,4
+1027,CE,CE220,Cloud Computing,3
+1028,BIO,BIO240,Circuits & Electronics,2
+1029,ME,ME110,Artificial Intelligence,2
+1030,ECO,ECO270,Organic Chemistry,4
+1031,ME,ME100,Operating Systems,4
+1032,CSE,CSE160,Operating Systems,2
+1033,MTH,MTH110,Natural Language Processing,2
+1034,CE,CE320,Image Processing,2
+1035,BIO,BIO130,Cryptography,2
+1036,CHM,CHM360,Embedded Systems,2
+1037,ECE,ECE120,Computer Architecture,3
+1038,PHY,PHY230,Graph Theory,4
+1039,CSE,CSE320,Digital Signal Processing,2
+1040,PHY,PHY340,Artificial Intelligence,2
+1041,ME,ME150,Discrete Mathematics,4
+1042,CHM,CHM130,Computer Architecture,2
+1043,CE,CE240,Biochemistry,2
+1044,CHM,CHM360,Econometrics,2
+1045,CSE,CSE310,Game Theory,2
+1046,ECE,ECE350,Biochemistry,2
+1047,PHY,PHY250,Cryptography,2
+1048,PHY,PHY101,Linear Algebra,3
+1049,CSE,CSE220,Microeconomics,3
+1050,CE,CE230,Econometrics,4
+1051,CHM,CHM130,Discrete Mathematics,3
+1052,ME,ME101,Game Theory,2
+1053,MTH,MTH101,Database Systems,4
+1054,CHM,CHM260,Optimization,2
+1055,CSE,CSE260,Computer Networks,2
+1056,ECE,ECE300,Operating Systems,4
+1057,ME,ME220,Circuits & Electronics,4
+1058,ME,ME280,Algorithms,4
+1059,ECE,ECE230,Optimization,3
+1060,CE,CE150,Machine Learning,2
+1061,CE,CE220,Thermodynamics,4
+1062,CE,CE240,Machine Learning,2
+1063,CSE,CSE240,Digital Signal Processing,2
+1064,BIO,BIO150,Natural Language Processing,3
+1065,EEE,EEE210,Operating Systems,2
+1066,MTH,MTH180,Linear Algebra,3
+1067,BIO,BIO330,Control Systems,4
+1068,BIO,BIO100,Econometrics,3
+1069,ECE,ECE130,Microeconomics,2
+1070,ECE,ECE340,Econometrics,2
+1071,CE,CE180,Quantum Physics,4
+1072,MTH,MTH150,Microeconomics,4
+1073,CHM,CHM170,Database Systems,2
+1074,PHY,PHY170,Algorithms,2
+1075,MTH,MTH350,Thermodynamics,4
+1076,CE,CE140,Compiler Design,4
+1077,PHY,PHY270,Intro to Programming,2
+1078,ECE,ECE330,Fluid Mechanics,4
+1079,CSE,CSE210,Econometrics,2
