@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# builds
+.next
+/out
+
+# local env
+.env
+.env.local
+*.db   # your SQLite db file, don’t push local data
+
+# misc
+.DS_Store
